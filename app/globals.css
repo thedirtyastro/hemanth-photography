@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF6EE;
+  --color-paper: #FFFDF9;
+  --color-charcoal: #2A2723;
+  --color-umber: #1A1512;
+  --color-beige: #DCCFB6;
+  --color-beige-dark: #C6B594;
+  --color-gold: #A6824F;
+  --color-gold-soft: #BFA06B;
+
+  --tracking-widest2: 0.22em;
+}
+
+@layer base {
+  * {
+    @apply border-beige/40;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-charcoal antialiased;
+    font-feature-settings: "ss01" 1, "kern" 1;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-umber;
+  }
+
+  /* Visible keyboard focus, respecting the editorial palette */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 1.5px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), serif;
+  }
+
+  .font-sans {
+    font-family: var(--font-sans), sans-serif;
+  }
+
+  .container-editorial {
+    @apply mx-auto w-full max-w-[1400px] px-6 sm:px-10 lg:px-16;
+  }
+
+  .kicker {
+    @apply text-[0.72rem] font-medium tracking-widest2 uppercase text-gold;
+  }
+
+  .rule {
+    @apply h-px w-full bg-charcoal/10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
