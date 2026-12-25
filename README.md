@@ -7,6 +7,8 @@ Tailwind CSS v4, and Motion.
 ## Getting started
 
 ```bash
+git clone https://github.com/thedirtyastro/hemanth-photography.git
+cd hemanth-photography
 npm install
 npm run dev
 ```
@@ -16,10 +18,12 @@ Open http://localhost:3000.
 ```bash
 npm run build   # production build
 npm run start   # serve the production build
-npm run lint     # eslint
+npx eslint .    # check the code
 ```
 
-Requires Node.js 18.18+ (Node 20 LTS recommended).
+The build needs internet access, because it downloads fonts from Google.
+
+Requires Node.js 20.9 or newer.
 
 ## Before you launch — required changes
 
